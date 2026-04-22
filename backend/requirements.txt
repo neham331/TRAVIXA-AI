@@ -1,0 +1,39 @@
+# LAMKA-XAI Backend Dependencies (Updated for mBERT Multilingual Support)
+
+# Web Framework
+fastapi
+uvicorn[standard]
+python-multipart
+
+# LLM & AI (Direct Groq - no langchain)
+groq
+sentence-transformers  # Already good for embeddings; keeps things lightweight
+
+# Vector Database
+chromadb
+
+# Multilingual Support (Core for mBERT + Detection)
+transformers>=4.44.2   # Hugging Face: Loads mBERT (bert-base-multilingual-cased)
+torch>=2.4.1           # Required for mBERT inference (use torch==2.0.1+cpu if no GPU)
+langdetect             # Lightweight fallback for fast language detection
+
+# Location Services
+geopy
+requests
+
+# Database
+sqlalchemy
+aiosqlite
+
+# Utilities
+python-dotenv
+pydantic
+pydantic-settings
+
+# Translation (Fallback/Enhancement)
+httpx
+deep-translator        # Your current fallback; good for quick Google Translate if mBERT/Helsinki slow
+
+# Voice & Audio
+gTTS
+cachetools
