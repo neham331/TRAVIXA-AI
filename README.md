@@ -1,4 +1,4 @@
-# LAMKA-XAI: Location-Aware Multilingual Knowledge Assistant with Explainable AI
+# TRAVIXA-AI: Location-Aware Multilingual Knowledge Assistant with Explainable AI
 
 A full-stack AI assistant that provides location-aware, multilingual responses about Indian government schemes with explainable AI features.
 
