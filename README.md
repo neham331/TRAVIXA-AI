@@ -1,210 +1,143 @@
 # TRAVIXA-AI: Location-Aware Multilingual Knowledge Assistant with Explainable AI
 
-A full-stack AI assistant that provides location-aware, multilingual responses about Indian government schemes with explainable AI features.
+A full-stack AI assistant that provides **location-aware, multilingual information on Indian government schemes** using **Explainable AI (XAI)** and **Retrieval-Augmented Generation (RAG)**.
+
+---
 
 ## 🚀 Features
 
-- **Multilingual Support**: English, Hindi (हिन्दी), Telugu (తెలుగు)
-- **Location-Aware**: Responses tailored to user's state/city
-- **Explainable AI**: Chain-of-Thought reasoning with source citations
-- **RAG Architecture**: Retrieval-Augmented Generation for accurate responses
-- **Modern UI**: React + Tailwind CSS chat interface
+* Multilingual support (English, Hindi, Telugu)
+* Location-aware personalized responses
+* Explainable AI with reasoning and sources
+* RAG-based knowledge retrieval (ChromaDB)
+* Voice + text interaction
+* Modern UI using React + Tailwind CSS
+
+---
 
 ## 📋 Prerequisites
 
-- Python 3.9+
-- Node.js 18+
-- Groq API Key (free at https://console.groq.com)
+* Python 3.9+
+* Node.js 18+
+* Groq API Key (https://console.groq.com)
+
+---
 
 ## 🛠️ Installation
 
-### 1. Backend Setup
+### 🔹 Backend Setup
 
 ```bash
 cd backend
-# Create virtual environment
-py -m venv venv
 
-# Activate virtual environment
-# Windows:
+python -m venv venv
 venv\Scripts\activate
-# Linux/Mac:
-source venv/bin/activate
 
-# Install dependencies
 pip install -r requirements.txt
 
-# Configure environment
 copy .env.example .env
-# Edit .env and add your GROQ_API_KEY
+# Add your GROQ_API_KEY inside .env
 
-# Ingest knowledge base
-py knowledge/ingest.py
-
-# Start server
-py main.py
+python knowledge/ingest.py
+python main.py
 ```
 
-### 2. Frontend Setup
+---
+
+### 🔹 Frontend Setup
 
 ```bash
 cd frontend
 
-# Install dependencies
 npm install
-
-# Start development server
 npm run dev
 ```
 
-### 3. Access the Application
+---
 
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8000
-- API Docs: http://localhost:8000/docs
+### 🔹 Access
+
+* Frontend: http://localhost:3000
+* Backend: http://localhost:8000
+* API Docs: http://localhost:8000/docs
+
+---
 
 ## 📁 Project Structure
 
 ```
-LAMKA-XAI/
+TRAVIXA-AI/
 ├── backend/
-│   ├── main.py                 # FastAPI application
-│   ├── config.py               # Configuration settings
+│   ├── main.py
 │   ├── agents/
-│   │   ├── language_agent.py   # Language detection & translation
-│   │   ├── location_agent.py   # GPS/IP location handling
-│   │   ├── retrieval_agent.py  # RAG with ChromaDB
-│   │   ├── llm_agent.py        # Groq LLM integration
-│   │   └── xai_agent.py        # Explainability generation
 │   ├── models/
-│   │   ├── schemas.py          # Pydantic models
-│   │   └── database.py         # SQLite/PostgreSQL models
 │   ├── knowledge/
-│   │   ├── schemes_data.py     # Government schemes data
-│   │   ├── ingest.py           # Vector DB ingestion
-│   │   └── vector_store.py     # ChromaDB utilities
 │   └── utils/
-│       └── prompts.py          # LLM prompt templates
+│
 ├── frontend/
 │   ├── src/
-│   │   ├── App.jsx             # Main application
-│   │   ├── components/         # React components
-│   │   └── services/           # API client
 │   └── package.json
+│
 └── README.md
 ```
 
+---
+
 ## 🔌 API Endpoints
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/query` | POST | Process user query |
-| `/api/health` | GET | System health check |
-| `/api/stats` | GET | Knowledge base statistics |
-| `/api/schemes` | GET | List available schemes |
-| `/api/detect-location` | POST | Detect user location |
+| Endpoint               | Method | Description          |
+| ---------------------- | ------ | -------------------- |
+| `/api/query`           | POST   | Process user query   |
+| `/api/health`          | GET    | Health check         |
+| `/api/schemes`         | GET    | List schemes         |
+| `/api/detect-location` | POST   | Detect user location |
 
-### Query Example
-
-```bash
-curl -X POST "http://localhost:8000/api/query" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "query": "What is Rythu Bandhu scheme?",
-    "location": {"state": "Telangana", "city": "Hyderabad"},
-    "include_explanation": true
-  }'
-```
+---
 
 ## 🌐 Supported Languages
 
-| Language | Code | Example Query |
-|----------|------|---------------|
-| English | en | "What is PM Kisan?" |
-| Hindi | hi | "पीएम किसान क्या है?" |
-| Telugu | te | "పీఎం కిసాన్ అంటే ఏమిటి?" |
+| Language | Code |
+| -------- | ---- |
+| English  | en   |
+| Hindi    | hi   |
+| Telugu   | te   |
+
+---
 
 ## 📊 Knowledge Base
 
-Current schemes included:
+Includes schemes from:
 
-**Telangana State:**
-- Rythu Bandhu
-- Rythu Bima
-- Kalyana Lakshmi / Shadi Mubarak
-- KCR Kit
+* Telangana
+* Andhra Pradesh
+* Central Government
 
-**Andhra Pradesh:**
-- YSR Rythu Bharosa
-- Amma Vodi
-
-**Central Government:**
-- PM Kisan Samman Nidhi
-- PM Awas Yojana
-- Ayushman Bharat
-- PM Ujjwala Yojana
-- Sukanya Samriddhi Yojana
-- Atal Pension Yojana
-- PM Jan Dhan Yojana
-
-### Expanding the Knowledge Base
-
-Edit `backend/knowledge/schemes_data.py` to add more schemes, then run:
-
-```bash
-python knowledge/ingest.py
-```
+---
 
 ## 🧠 Architecture
 
-```
-User Query (Multilingual)
-         │
-         ▼
-┌─────────────────────┐
-│  Language Agent     │ ← Detect language, translate if needed
-└─────────────────────┘
-         │
-         ▼
-┌─────────────────────┐
-│  Location Agent     │ ← Get user location context
-└─────────────────────┘
-         │
-         ▼
-┌─────────────────────┐
-│  Retrieval Agent    │ ← RAG: Search ChromaDB for relevant docs
-└─────────────────────┘
-         │
-         ▼
-┌─────────────────────┐
-│  LLM Agent (Groq)   │ ← Generate response with CoT reasoning
-└─────────────────────┘
-         │
-         ▼
-┌─────────────────────┐
-│  XAI Agent          │ ← Generate explanation & confidence
-└─────────────────────┘
-         │
-         ▼
-    Response (Translated if needed)
-```
+User Input → Language Detection → Location Processing → RAG Retrieval → LLM (Groq) → XAI Explanation → Response
+
+---
 
 ## 🔧 Configuration
 
-Edit `backend/.env`:
+Create `.env` file:
 
 ```env
 GROQ_API_KEY=your_api_key_here
-DATABASE_URL=sqlite:///./lamka_xai.db
+DATABASE_URL=sqlite:///./travixa.db
 DEBUG=True
 ```
 
-## 📝 License
+---
 
-MIT License - Built for educational purposes.
+## ⭐ Project Highlights
 
-## 👥 Team
+* Multilingual AI assistant using RAG + XAI
+* Location-aware personalized responses
+* Groq LLM integration
+* Full-stack system (FastAPI + React)
+* ChromaDB for semantic search
 
-- Batch 45, B.Tech AIML, Section Beta
-- Malla Reddy University
-- Guide: Ch. Manasa
+---
